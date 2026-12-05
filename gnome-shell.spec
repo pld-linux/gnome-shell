@@ -25,12 +25,12 @@
 Summary:	Window manager and application launcher for GNOME
 Summary(pl.UTF-8):	Zarządca okien i uruchamiania aplikacji dla GNOME
 Name:		gnome-shell
-Version:	50.6
+Version:	50.7
 Release:	1
 License:	GPL v2+
 Group:		X11/Window Managers
 Source0:	https://download.gnome.org/sources/gnome-shell/50/%{name}-%{version}.tar.xz
-# Source0-md5:	ad1027a7607ab16dedf4d12689bde501
+# Source0-md5:	61708d5ab4b90abed46e60c31e780c53
 Patch0:		%{name}-no-update.patch
 URL:		https://wiki.gnome.org/Projects/GnomeShell
 BuildRequires:	NetworkManager-devel >= %{NetworkManager_ver}
@@ -84,31 +84,31 @@ BuildRequires:	xorg-lib-libXfixes-devel
 BuildRequires:	xz
 Requires(post,postun):	glib2 >= %{glib_ver}
 # gjs->gi->NMA.gir
-Requires:	NetworkManager-libs >= %{NetworkManager_ver}
+Requires:	NetworkManager-libs%{?_isa} >= %{NetworkManager_ver}
 Requires:	adwaita-icon-theme
-Requires:	at-spi2-atk >= 2.4.0
-Requires:	evolution-data-server >= %{evolution_data_server_ver}
-Requires:	gcr4 >= %{gcr_ver}
-Requires:	gjs >= %{gjs_ver}
-Requires:	glib2 >= %{glib_ver}
-Requires:	gnome-bluetooth3-libs >= %{gnome_bluetooth_ver}
-Requires:	gnome-desktop4 >= %{gnome_desktop_ver}
+Requires:	at-spi2-atk%{?_isa} >= 2.4.0
+Requires:	evolution-data-server%{?_isa} >= %{evolution_data_server_ver}
+Requires:	gcr4%{?_isa} >= %{gcr_ver}
+Requires:	gjs%{?_isa} >= %{gjs_ver}
+Requires:	glib2%{?_isa} >= %{glib_ver}
+Requires:	gnome-bluetooth3-libs%{?_isa} >= %{gnome_bluetooth_ver}
+Requires:	gnome-desktop4%{?_isa} >= %{gnome_desktop_ver}
 Requires:	gnome-settings-daemon >= 3.8.0
 Requires:	gsettings-desktop-schemas >= %{gsettings_desktop_schemas_ver}
-Requires:	gtk4 >= %{gtk_ver}
-Requires:	ibus >= %{ibus_ver}
-Requires:	json-glib >= %{json_glib_ver}
-Requires:	libsecret >= %{libsecret_ver}
-Requires:	mutter >= %{mutter_ver}
+Requires:	gtk4%{?_isa} >= %{gtk_ver}
+Requires:	ibus%{?_isa} >= %{ibus_ver}
+Requires:	json-glib%{?_isa} >= %{json_glib_ver}
+Requires:	libsecret%{?_isa} >= %{libsecret_ver}
+Requires:	mutter%{?_isa} >= %{mutter_ver}
 Requires:	nautilus >= 3.8.0
-Requires:	pango >= %{pango_ver}
+Requires:	pango%{?_isa} >= %{pango_ver}
 Requires:	polkit >= %{polkit_ver}
-Requires:	pulseaudio-libs >= %{pulseaudio_ver}
+Requires:	pulseaudio-libs%{?_isa} >= %{pulseaudio_ver}
 Requires:	startup-notification >= %{startup_notification_ver}
 # gjs->gir->TelepathyGLib
-Requires:	telepathy-glib >= 0.17.5
+Requires:	telepathy-glib%{?_isa} >= 0.17.5
 # gjs->gir->TelepathyLogger
-Requires:	telepathy-logger-libs >= 0.2
+Requires:	telepathy-logger-libs%{?_isa} >= 0.2
 Requires:	telepathy-mission-control
 Suggests:	gnome-contacts >= 3.2.0
 Suggests:	gnome-icon-theme-symbolic >= 3.8.0
